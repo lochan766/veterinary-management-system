@@ -1,0 +1,116 @@
+/* assets/css/admin.css */
+:root{
+  --bg1:#070a12;
+  --bg2:#0b1220;
+  --glass: rgba(255,255,255,0.08);
+  --glass2: rgba(255,255,255,0.12);
+  --border: rgba(255,255,255,0.16);
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.62);
+}
+
+html{ scroll-behavior:smooth; }
+
+body.admin-body{
+  background: radial-gradient(1200px 600px at 10% 10%, #14214a 0%, transparent 55%),
+              radial-gradient(900px 500px at 90% 20%, #2b0f4d 0%, transparent 55%),
+              linear-gradient(180deg, var(--bg1), var(--bg2));
+  color: var(--text);
+  overflow-x: hidden; /* ✅ no overflow */
+  min-height: 100vh;
+}
+
+/* ✅ Animated moving line */
+.moving-line{
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, #00e5ff, #7c4dff, transparent);
+  background-size: 200% 100%;
+  animation: moveLine 2.8s linear infinite;
+  opacity: .9;
+  border-radius: 999px;
+  margin: 10px 0 18px;
+}
+@keyframes moveLine{
+  0%{ background-position: 0% 50%; }
+  100%{ background-position: 200% 50%; }
+}
+
+/* ✅ Glass cards */
+.glass-card{
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+}
+
+/* ✅ Hover glow effect on cards */
+.glow-hover{
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.glow-hover:hover{
+  transform: translateY(-3px);
+  border-color: rgba(0,229,255,0.35);
+  box-shadow: 0 0 0 1px rgba(0,229,255,0.18),
+              0 16px 60px rgba(0,229,255,0.12),
+              0 18px 70px rgba(124,77,255,0.10);
+}
+
+/* text helpers */
+.text-muted2{ color: var(--muted)!important; }
+
+/* Buttons */
+.btn-explore{
+  color: #000 !important; /* ✅ button text black */
+  font-weight: 700;
+  border: 0;
+}
+.btn-explore:hover{ filter: brightness(0.95); }
+
+/* Day badges (use these classes in PHP output) */
+.badge-day{ font-weight: 700; letter-spacing: .2px; }
+.day-sun{ background:#ff3b30 !important; }
+.day-mon{ background:#007aff !important; }
+.day-tue{ background:#34c759 !important; }
+.day-wed{ background:#ffcc00 !important; color:#000 !important; }
+.day-thu{ background:#af52de !important; }
+.day-fri{ background:#ff9500 !important; color:#000 !important; }
+.day-sat{ background:#00c7be !important; }
+
+/* Expand/Collapse text */
+.more-text{ display:none; }
+.read-more-btn{
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 12px;
+}
+.read-more-btn:hover{
+  background: rgba(255,255,255,0.12);
+}
+
+/* Tables on dark */
+.table-darkish{
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.table-darkish table{
+  margin: 0;
+}
+.table-darkish .table > :not(caption) > * > *{
+  background: transparent;
+  color: var(--text);
+  border-color: rgba(255,255,255,0.12);
+}
+
+/* ✅ Mobile responsive + no overflow */
+@media (max-width: 576px){
+  .glass-card{ border-radius: 16px; }
+  .btn{ width: 100%; }
+  .action-wrap{ display:grid; gap:8px; }
+}
